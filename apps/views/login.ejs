@@ -1,0 +1,21 @@
+<%- include('head', { title: 'Login' }) %>
+<section class="grid gap-10 py-8 sm:py-14 md:grid-cols-[1.1fr_.9fr] md:items-center md:gap-16">
+  <div>
+    <h1 class="max-w-xl text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">Satu pilihan, satu suara.</h1>
+    <p class="mt-5 max-w-lg text-base leading-7 text-muted sm:text-lg">Masuk dengan identitas simulasi untuk melanjutkan ke pemungutan suara atau melihat hasilnya.</p>
+  </div>
+
+  <div class="border-t-4 border-signal bg-white p-6 sm:p-8">
+    <h2 class="text-xl font-semibold tracking-tight">Pilih identitas</h2>
+    <p class="mt-2 text-sm leading-6 text-muted">Tiap browser atau jendela incognito menyimpan pilihannya sendiri. Untuk menguji beberapa pemilih, buka sesi browser yang berbeda.</p>
+    <form method="post" action="/login" class="mt-7">
+      <label for="uid" class="mb-2 block text-sm font-semibold">Akun praktikum</label>
+      <select id="uid" name="uid" class="w-full rounded-none border border-line bg-paper px-4 py-3 text-sm text-ink outline-none transition focus:border-signal focus:ring-2 focus:ring-signal/20">
+        <% users.forEach(u => { %><option value="<%= u.idx %>"><%= u.label %> - <%= u.address %></option><% }) %>
+      </select>
+      <button class="mt-4 w-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-signal focus:outline-none focus:ring-2 focus:ring-signal focus:ring-offset-2">Masuk</button>
+    </form>
+    <p class="mt-5 border-t border-line pt-4 text-xs leading-5 text-muted">Ini simulasi untuk praktikum, bukan autentikasi sungguhan.</p>
+  </div>
+</section>
+<%- include('foot') %>

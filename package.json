@@ -1,0 +1,14 @@
+{
+  "name": "prak13-voting",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node apps/app.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "ethers": "^6.13.0",
+    "express": "^4.19.2"
+  }
+}

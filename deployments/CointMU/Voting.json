@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "contract": "Voting",
+  "network": "CointMU",
+  "chainId": 1912,
+  "address": "0xed6DC87e2C9D9F0CCFC37728d5F0761E925Dc7A7",
+  "deployer": "0xBA2A1ee5FDBE1a47ac31061D8156Fed8B05A229A",
+  "txHash": "0x7bf8c57f89b205d14076dde3edc649a791ca18f5c8b8b1c7927dfc7f301d28cd",
+  "blockNumber": 581961,
+  "timestamp": "2026-12-07T14:34:50.000Z",
+  "codeHash": "0x7f5e587466ae5207d8aaa126c7977443f7f262c96d19e606e93d03dc6452481b"
+}

@@ -1,0 +1,55 @@
+<%- include('head', { title: 'Admin' }) %>
+<section class="grid gap-8 border-b border-line pb-8 sm:pb-10 md:grid-cols-[1fr_auto] md:items-end">
+  <div>
+    <h1 class="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">Pengaturan voting</h1>
+    <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+      <span class="inline-flex items-center gap-2 font-semibold text-ink">
+        <span class="h-2.5 w-2.5 rounded-full <%= state.statusIdx === 1 ? 'bg-signal' : state.statusIdx === 2 ? 'bg-danger' : 'bg-slate-400' %>"></span>
+        <%= state.status %>
+      </span>
+      <span class="text-line">/</span>
+      <%= state.registered %> terdaftar
+      <span class="text-line">/</span>
+      <%= state.voted %> sudah memilih
+    </p>
+  </div>
+  <div class="min-w-0 text-sm sm:text-right">
+    <p class="font-semibold">Wallet admin</p>
+    <p class="mt-1 break-all text-xs text-muted"><%= admin %></p>
+  </div>
+</section>
+
+<section class="grid gap-8 py-8 sm:py-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
+  <div>
+    <h2 class="text-xl font-semibold tracking-tight">Kelola pemilih</h2>
+    <p class="mt-3 text-sm leading-6 text-muted">Daftarkan wallet yang berhak memberikan suara. Transaksi hanya berhasil jika dikirim oleh wallet admin contract.</p>
+  </div>
+  <div class="space-y-7">
+    <form method="post" action="/admin/register-all" class="flex flex-col gap-3 border-b border-line pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-sm text-muted">Daftarkan semua pemilih demo <span class="font-semibold text-ink">(<%= voterList.length %>)</span></p>
+      <button class="shrink-0 bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-signal focus:outline-none focus:ring-2 focus:ring-signal focus:ring-offset-2">Daftarkan semua</button>
+    </form>
+
+    <form method="post" action="/admin/register" class="border-b border-line pb-6">
+      <label for="address" class="mb-2 block text-sm font-semibold">Daftarkan satu alamat</label>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <input id="address" name="address" placeholder="0x..." required class="min-w-0 flex-1 border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-signal focus:ring-2 focus:ring-signal/20">
+        <button class="bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-signal focus:outline-none focus:ring-2 focus:ring-signal focus:ring-offset-2">Daftarkan</button>
+      </div>
+    </form>
+
+    <div>
+      <h2 class="text-xl font-semibold tracking-tight">Status pemungutan</h2>
+      <p class="mt-2 text-sm leading-6 text-muted">Pilih tindakan sesuai tahap pemungutan. Contract tetap memvalidasi hak admin dan statusnya.</p>
+      <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+        <form method="post" action="/admin/start" class="flex-1">
+          <button class="w-full bg-signal px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink focus:outline-none focus:ring-2 focus:ring-signal focus:ring-offset-2">Buka voting</button>
+        </form>
+        <form method="post" action="/admin/end" class="flex-1">
+          <button class="w-full border border-danger px-5 py-3 text-sm font-semibold text-danger transition-colors hover:bg-danger hover:text-white focus:outline-none focus:ring-2 focus:ring-danger focus:ring-offset-2">Tutup voting</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('foot') %>

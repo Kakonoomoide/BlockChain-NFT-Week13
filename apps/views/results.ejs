@@ -1,0 +1,78 @@
+<%- include('head', { title: 'Hasil', refresh: 5 }) %>
+<section class="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between sm:pb-10">
+  <div>
+    <h1 class="max-w-3xl text-2xl font-semibold leading-tight tracking-tight sm:text-3xl"><%= state.title %></h1>
+    <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+      <span class="inline-flex items-center gap-2 font-semibold text-ink">
+        <span class="h-2.5 w-2.5 rounded-full <%= state.statusIdx === 1 ? 'bg-signal' : state.statusIdx === 2 ? 'bg-danger' : 'bg-slate-400' %>"></span>
+        <%= state.status %>
+      </span>
+      <span class="text-line">/</span>
+      Pembaruan otomatis tiap 5 detik
+    </p>
+  </div>
+  <div class="flex gap-8 sm:gap-10">
+    <p><span class="block text-3xl font-semibold tabular-nums tracking-tight"><%= state.voted %></span><span class="text-xs text-muted">dari <%= state.registered %> pemilih</span></p>
+    <p><span class="block text-3xl font-semibold tabular-nums tracking-tight"><%= state.total %></span><span class="text-xs text-muted">total suara</span></p>
+  </div>
+</section>
+
+<section class="grid gap-8 py-8 sm:py-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
+  <div>
+    <h2 class="text-xl font-semibold tracking-tight">Posisi kandidat</h2>
+    <% if (state.total === 0) { %>
+      <p class="mt-3 text-sm leading-6 text-muted">Belum ada suara yang tercatat.</p>
+    <% } else if (state.statusIdx === 2) { %>
+      <p class="mt-3 text-2xl font-semibold leading-tight tracking-tight text-signal"><%= state.winners.length > 1 ? 'Hasil seri: ' + state.winners.join(', ') : 'Pemenang: ' + state.winners[0] %></p>
+    <% } else { %>
+      <p class="mt-3 text-2xl font-semibold leading-tight tracking-tight text-signal">Sementara unggul: <%= state.winners.join(', ') %></p>
+    <% } %>
+  </div>
+
+  <div class="min-w-0 border-y border-line">
+    <% state.rows.forEach(r => { %>
+      <div class="py-4 sm:py-5">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="font-semibold"><%= r.name %></h3>
+          <p class="shrink-0 text-sm tabular-nums text-muted"><span class="font-semibold text-ink"><%= r.votes %></span> suara <span class="ml-1">(<%= r.pct %>%)</span></p>
+        </div>
+        <div class="mt-3 h-2 w-full bg-line" role="progressbar" aria-label="Suara untuk <%= r.name %>" aria-valuenow="<%= r.pct %>" aria-valuemin="0" aria-valuemax="100">
+          <div class="h-full <%= r.leading ? 'bg-signal' : 'bg-slate-400' %>" style="width: <%= r.pct %>%"></div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="border-t border-line pt-7 sm:pt-8">
+  <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h2 class="text-xl font-semibold tracking-tight">Status pemilih</h2>
+      <p class="mt-1 text-sm text-muted">Pendaftaran dan partisipasi pemilih demo.</p>
+    </div>
+    <p class="max-w-xl text-xs leading-5 text-muted">Pilihan tiap orang tidak ditampilkan, tetapi transaksi di blockchain bersifat publik sehingga voting ini tidak benar-benar rahasia.</p>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+      <thead>
+        <tr class="border-b border-line text-xs font-medium text-muted">
+          <th class="py-3 pr-4 font-medium">Pemilih</th>
+          <th class="py-3 pr-4 font-medium">Alamat</th>
+          <th class="py-3 pr-4 font-medium">Terdaftar</th>
+          <th class="py-3 font-medium">Sudah memilih</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% voters.forEach(v => { %>
+          <tr class="border-b border-line/70">
+            <td class="py-3 pr-4 font-medium"><%= v.label %></td>
+            <td class="break-all py-3 pr-4 text-xs text-muted"><%= v.address %></td>
+            <td class="py-3 pr-4"><%= v.registered ? 'Ya' : 'Tidak' %></td>
+            <td class="py-3"><%= v.voted ? 'Sudah' : 'Belum' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include('foot') %>
